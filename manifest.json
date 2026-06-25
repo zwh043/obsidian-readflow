@@ -1,0 +1,9 @@
+{
+  "id": "readflow",
+  "name": "ReadFlow",
+  "version": "2.6.0",
+  "minAppVersion": "0.15.0",
+  "description": "MDX 转换、图片本地化、多标签 AI 对话、双 AI 对比分析",
+  "author": "Ohyep",
+  "isDesktopOnly": true
+}

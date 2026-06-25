@@ -1,0 +1,472 @@
+/* ── Layout ────────────────────────────────────────────────────────────── */
+
+.readflow-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  font-size: var(--font-ui-small);
+}
+
+/* 顶部标语：READ → THINK → REFLECT → CONNECT */
+.rf-slogan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 12px 12px 8px;
+}
+
+.rf-slogan-word {
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-normal);
+  opacity: 0.18;
+}
+
+.rf-slogan-word:not(:last-child)::after {
+  content: '›';
+  margin-left: 14px;
+  font-weight: 400;
+}
+
+/* 输入框上方一行：标签页在左，会话按钮在右 */
+.rf-above-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.rf-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.rf-hidden { display: none !important; }
+
+/* Tabs：固定大小、显示数字 */
+.rf-tabbar {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex: 1;
+  min-width: 0;
+}
+
+.rf-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--background-secondary);
+  cursor: pointer;
+  font-size: 0.85em;
+}
+
+.rf-tab-num { font-weight: 600; }
+
+.rf-tab-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.rf-tab-close {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-modifier-border);
+  border-radius: 50%;
+  font-size: 0.9em;
+  line-height: 1;
+  color: var(--text-normal);
+}
+
+.rf-tab:hover .rf-tab-close { display: flex; }
+.rf-tab-close:hover { background: var(--text-error); color: #fff; }
+
+/* Toolbar */
+.rf-toolbar-legacy {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rf-spacer { flex: 1; }
+
+.rf-icon-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.rf-icon-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.rf-icon-btn.rf-icon-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* File chip — 贴在输入框内左上角 */
+.rf-input-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.rf-filebar {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 16px);
+  font-size: 0.72em;
+  color: var(--text-muted);
+  padding: 2px 7px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.rf-file-empty { font-style: italic; }
+.rf-file-name { color: var(--text-normal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Body */
+.rf-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rf-empty {
+  color: var(--text-faint);
+  font-size: 0.85em;
+  text-align: center;
+  padding: 16px;
+}
+
+/* 空对话区正中的大号半透明欢迎语 */
+.rf-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  font-size: 1.5em;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-normal);
+  opacity: 0.22;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+/* Messages */
+.rf-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.rf-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rf-msg-role {
+  font-size: 0.75em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rf-msg-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  box-sizing: border-box;
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+
+.rf-msg-user .rf-msg-text {
+  background: var(--background-secondary);
+}
+
+.rf-msg-assistant .rf-msg-text {
+  background: var(--background-primary-alt);
+  border-left: 2px solid var(--interactive-accent);
+}
+
+/* 收紧 Markdown 渲染后的行距/间距 */
+.rf-msg-text > :first-child { margin-top: 0; }
+.rf-msg-text > :last-child { margin-bottom: 0; }
+.rf-msg-text p,
+.rf-msg-text ul,
+.rf-msg-text ol,
+.rf-msg-text pre,
+.rf-msg-text blockquote {
+  margin: 0.35em 0;
+}
+.rf-msg-text li { margin: 0.1em 0; }
+.rf-msg-text h1,
+.rf-msg-text h2,
+.rf-msg-text h3,
+.rf-msg-text h4 {
+  margin: 0.5em 0 0.25em;
+  line-height: 1.3;
+}
+.rf-msg-text pre {
+  padding: 8px 10px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+.rf-msg-text ul,
+.rf-msg-text ol { padding-left: 1.3em; }
+
+/* Compare panes (CLI style: monospace label, minimal chrome) */
+.rf-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  flex: 1 1 0;
+  min-height: 140px;
+  min-width: 0;
+}
+
+/* 综合进行中：A/B 折叠成两行胶囊 */
+.rf-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.rf-pill-tag {
+  flex-shrink: 0;
+  font-family: var(--font-monospace);
+  font-size: 0.7em;
+  font-weight: 600;
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+  border-radius: 8px;
+  padding: 1px 6px;
+}
+
+.rf-pill-text {
+  font-size: 0.82em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rf-pill-open {
+  border-radius: 8px;
+}
+
+.rf-pill-open .rf-pill-text {
+  white-space: normal;
+  overflow: visible;
+  word-break: break-word;
+}
+
+/* 每个面板的消息区独立滚动，内容不再被裁切 */
+.rf-pane .rf-messages {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.rf-pane-label {
+  font-family: var(--font-monospace);
+  font-size: 0.75em;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.rf-pane-a { border-left: 2px solid #6cf; }
+.rf-pane-b { border-left: 2px solid #fc6; }
+
+.rf-compare-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  border-top: 1px dashed var(--background-modifier-border);
+}
+
+/* History list */
+.rf-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rf-history-head {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.rf-history-item {
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--background-secondary);
+}
+
+.rf-history-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.rf-history-title {
+  font-size: 0.9em;
+  color: var(--text-normal);
+}
+
+.rf-history-meta {
+  font-size: 0.75em;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+/* Input area */
+.rf-input-area {
+  padding: 8px 12px 12px;
+  border-top: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rf-input {
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+  min-height: 96px;
+  max-height: 240px;
+  padding: 28px 8px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  font-size: 0.9em;
+  font-family: inherit;
+}
+
+.rf-input:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+}
+
+.rf-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rf-model-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rf-model-label {
+  font-size: 0.75em;
+  color: var(--text-muted);
+}
+
+.rf-model-select {
+  font-size: 0.8em;
+  padding: 2px 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  max-width: 160px;
+}
+
+/* Buttons */
+.rf-text-btn {
+  font-size: 0.8em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  cursor: pointer;
+}
+
+.rf-text-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+.rf-text-btn.rf-primary {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+}
+
+.rf-text-btn.rf-primary:hover {
+  background: var(--interactive-accent-hover);
+}
+
+.rf-text-btn:disabled,
+.rf-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
